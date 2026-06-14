@@ -1,81 +1,171 @@
-# CoSync — Collaborative Kanban Board (Trello/Asana Clone)
+# 🚀 CoSync — Collaborative Board Application
 
-CoSync is a full-stack, real-time project management and collaboration board. It features a responsive HSL-based dark mode design, user auth session controls, multiple group workspaces, native drag-and-drop tasks, comment threads, and a WebSocket notification system.
+A full-stack real-time collaborative project management tool built with **FastAPI**, **WebSockets**, and **Vanilla JS**. Think Trello/Asana with live updates.
+
+![CoSync Banner](https://img.shields.io/badge/CoSync-Collaborative%20Board-6C63FF?style=for-the-badge)
+[![Python](https://img.shields.io/badge/Python-3.12-blue?style=flat-square&logo=python)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
+[![WebSockets](https://img.shields.io/badge/WebSockets-Real--time-orange?style=flat-square)](https://websockets.readthedocs.io)
+
+---
 
 ## ✨ Features
 
-- **Authentication System**: Secure signup/signin using PBKDF2/SHA-256 password hashing and session tokens.
-- **Collaborative Project Workspaces**: Create project workspaces and invite other registered members by email.
-- **Real-Time Kanban Board**: Drag-and-drop tasks between "To Do", "In Progress", "In Review", and "Done" columns. Boards sync instantly across all logged-in users.
-- **Task Attributes**: Manage priority levels, due dates, assignee members, and description logs.
-- **Comments & Activity Feed**: Communication thread inside task details syncing in real-time.
-- **Real-Time Alerts**: Receive immediate notifications when assigned a task, added to a project, or when a teammate leaves comments.
+- 🔐 **JWT Authentication** — Secure register/login with token-based sessions
+- 📋 **Project Boards** — Create and manage collaborative group projects
+- ✅ **Task Cards** — Assign tasks with priorities, due dates, and statuses
+- 💬 **Comments** — Communicate within tasks with real-time comment threads
+- 🔔 **Notifications** — Live in-app notifications for assignments and updates
+- ⚡ **Real-time WebSockets** — Instant updates across all connected users
+- 📱 **Responsive UI** — Works on desktop and mobile
 
 ---
 
-## 🛠️ Local Setup and Launch
+## 🛠 Tech Stack
 
-Ensure you have **Python 3.10+** installed, then run the launcher script from the workspace directory:
+| Layer | Technology |
+|-------|------------|
+| Backend | FastAPI (Python) |
+| Database | SQLite (via Python `sqlite3`) |
+| Auth | JWT (HS256) |
+| Real-time | WebSockets (`websockets` library) |
+| Frontend | Vanilla HTML/CSS/JS |
+| Deployment | Render / Railway / Docker |
+
+---
+
+## 🚀 Quick Start (Local)
+
+### Prerequisites
+- Python 3.10+
+- Git
+
+### Run Locally
 
 ```bash
-python run.py
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/cosync.git
+cd cosync
+
+# 2. Create virtual environment
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# macOS/Linux
+source venv/bin/activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Start the server
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-This script will automatically:
-1. Initialize a Python virtual environment (`venv/`).
-2. Install dependencies (`fastapi`, `uvicorn`, `websockets`).
-3. Setup and seed the local `database.db` SQLite file.
-4. Launch the web server locally at **`http://127.0.0.1:8000`**.
+Open your browser at **http://127.0.0.1:8000**
 
 ---
 
-## 🐙 Push to GitHub Repository
+## ☁️ Deploy to Render (Free — Permanent URL)
 
-To host the codebase on GitHub and show it in your portfolio:
+1. Push this repo to GitHub
+2. Go to [render.com](https://render.com) → **New → Web Service**
+3. Connect your GitHub repository
+4. Render auto-detects `render.yaml` — click **Deploy**
+5. Your live URL will be: `https://cosync-app.onrender.com`
 
-1. Create a new repository on your GitHub account (leave it empty without initializing README or gitignore).
-2. Open your terminal inside the project directory and run:
-   ```bash
-   git init
-   # Create a .gitignore to exclude virtual environments and database states
-   echo "venv/" >> .gitignore
-   echo "__pycache__/" >> .gitignore
-   echo "*.pyc" >> .gitignore
-   echo "database.db" >> .gitignore
-   
-   git add .
-   git commit -m "Initial commit of CoSync project board"
-   git branch -M main
-   git remote add origin <your-github-repo-url>
-   git push -u origin main
-   ```
+> **Note:** Render free tier spins down after 15 mins of inactivity. First request may take ~30s to wake up.
 
 ---
 
-## ☁️ Deploy & Generate a Permanent Website Link
+## 🐳 Deploy with Docker
 
-You can deploy the application for free to get a live, permanent sharing link using **Render** or **Railway**.
+```bash
+docker build -t cosync .
+docker run -p 8000:8000 cosync
+```
 
-### Option A: Deploying on Render (Free Tier)
-1. Register/Login on **[Render.com](https://render.com)**.
-2. Click the **New +** button at the top-right and select **Web Service**.
-3. Connect your GitHub account and select your `cosync` repository.
-4. Set the configuration details:
-   - **Name**: `cosync-board` (or any custom name)
-   - **Environment / Runtime**: Select **Docker** (Render will automatically detect the root `Dockerfile` and build it).
-   - **Instance Type**: Select **Free**.
-5. Click **Deploy Web Service**.
-6. Once the build is successful, Render will provide a permanent link at the top (e.g., `https://cosync-board.onrender.com`).
+---
 
-### Option B: Deploying on Railway
-1. Sign up on **[Railway.app](https://railway.app)**.
-2. Click **New Project** > **Deploy from GitHub repo**.
-3. Select your repository.
-4. Click **Deploy Now**. Railway will automatically build using the `Dockerfile`.
-5. Once deployed, go to the service **Settings** > **Domains** > Click **Generate Domain** to get a permanent link (e.g., `https://cosync-board-production.up.railway.app`).
+## 📡 API Endpoints
 
-### Post link to GitHub
-After deploying, go to your GitHub repository:
-1. Click the **cogwheel** icon (Settings) next to the **About** section on the right sidebar.
-2. Paste your permanent website link into the **Website** field.
-3. Save changes. This will make your live demo link visible to recruiters and visitors at the top of your repository page!
+### Auth
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Register new user |
+| POST | `/api/auth/login` | Login & get JWT token |
+
+### Projects
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/projects` | List all user projects |
+| POST | `/api/projects` | Create new project |
+| DELETE | `/api/projects/{id}` | Delete a project |
+
+### Tasks
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/projects/{id}/tasks` | Get project tasks |
+| POST | `/api/projects/{id}/tasks` | Create task |
+| PUT | `/api/tasks/{id}` | Update task |
+| DELETE | `/api/tasks/{id}` | Delete task |
+
+### Comments & Notifications
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/tasks/{id}/comments` | Get task comments |
+| POST | `/api/tasks/{id}/comments` | Add comment |
+| GET | `/api/notifications` | Get user notifications |
+| PUT | `/api/notifications/{id}/read` | Mark notification read |
+
+### WebSocket
+| Protocol | Endpoint | Description |
+|----------|----------|-------------|
+| WS | `/ws/{token}` | Real-time event stream |
+
+---
+
+## 📁 Project Structure
+
+```
+cosync/
+├── main.py           # FastAPI routes & WebSocket logic
+├── database.py       # SQLite schema & query functions
+├── auth.py           # JWT helpers
+├── run.py            # Local dev launcher
+├── requirements.txt  # Python dependencies
+├── Dockerfile        # Container config
+├── render.yaml       # Render deployment config
+├── Procfile          # Railway/Heroku config
+└── static/
+    ├── index.html    # Single-page application shell
+    ├── css/
+    │   └── style.css # Full UI styling
+    └── js/
+        ├── app.js    # Main application logic
+        ├── api.js    # REST API client
+        ├── ui.js     # UI rendering functions
+        └── ws.js     # WebSocket client
+```
+
+---
+
+## 🔐 Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `SECRET_KEY` | JWT signing secret | `change-me-in-production` |
+| `PORT` | Server port | `8000` |
+
+Set `SECRET_KEY` to a long random string in production!
+
+---
+
+## 📄 License
+
+MIT License — free to use and modify.
+
+---
+
+*Built with ❤️ using FastAPI + WebSockets*
